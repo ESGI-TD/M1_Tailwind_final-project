@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr" data-theme="dark" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="output.css" />
+  </head>
+  <body class="text-black dark:text-white bg-white dark:bg-black">
+    <nav
+      class="sticky top-0 z-20 bg-white text-dark dark:bg-black dark:text-white"
+    >
+      <div class="container m-auto flex items-center justify-between px-4 py-2">
+        <a href="#"
+          ><img src="asset/logo.png" alt="Logo Maison Leclaire" class="h-10"
+        /></a>
+        <button
+          id="burger"
+          class="md:hidden relative z-10 text-2xl"
+          aria-label="Menu"
+        >
+          ☰
+        </button>
+        <ul
+          id="menu"
+          class="hidden md:flex md:gap-6 font-main font-bold max-md:fixed max-md:inset-0 max-md:bg-black max-md:[&:not(.hidden)]:flex max-md:flex-col max-md:items-center max-md:justify-center max-md:gap-8 [&_a]:border-t-2 [&_a]:border-transparent [&_a]:pt-1 [&_a]:transition-colors [&_a.active]:border-primary [&_a.active]:text-primary"
+        >
+          <li><a href="#">Accueil</a></li>
+          <li>
+            <a href="#maisonleclaire" class="uppercase text-sm"
+              >Maison Leclaire</a
+            >
+          </li>
+          <li><a href="#services">Nos services</a></li>
+          <li><a href="#valeurs">Nos valeurs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header
+      class="relative h-[480px] w-full bg-[url('asset/bg11.png')] bg-center bg-no-repeat bg-cover flex items-center justify-center"
+    >
+      <div
+        class="absolute bg-gray-400/10 inset-0 m-4 flex items-center justify-center md:w-64 md:h-fit md:py-4 md:m-auto lg:w-80"
+      >
+        <img src="asset/logo.png" alt="Logo Maison Leclaire" class="w-4/5" />
+      </div>
+    </header>
+
+    <main>
+      <section class="w-full flex flex-col items-center my-4 gap-4">
+        <button
+          class="border bg-primary text-black px-4 py-2 m-auto hover:bg-black hover:text-primary active:scale-90"
+        >
+          Commandez via notre application !
+        </button>
+        <p class="text-center mx-3">
+          Elle a été développée sur-mesure pour faciliter vos prises de
+          commandes et améliorer nos services. <br />
+          Pour vous connecter, contactez votre commercial ou notre service
+          télévente !
+        </p>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById("burger").addEventListener("click", () => {
+        document.getElementById("menu").classList.toggle("hidden");
+      });
+
+      const menuLinks = document.querySelectorAll("#menu a");
+      function updateActiveLink() {
+        let current = "#";
+        menuLinks.forEach((link) => {
+          const href = link.getAttribute("href");
+          const section = href.length > 1 ? document.querySelector(href) : null;
+          if (section && section.getBoundingClientRect().top <= 100)
+            current = href;
+        });
+        menuLinks.forEach((link) =>
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === current,
+          ),
+        );
+      }
+      window.addEventListener("scroll", updateActiveLink);
+      updateActiveLink();
+    </script>
+  </body>
+</html>
